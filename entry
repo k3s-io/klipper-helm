@@ -173,7 +173,7 @@ get_ssa_args() {
 	# --force-conflicts cannot be set if --server-side is false; disable it if SSA is false,
 	# or will auto to false.
 	if [[ "${FORCE_CONFLICTS}" =~ ^true$ ]]; then
-		if [[ "${SERVER_SIDE}" == ^false$ ]] || { [[ "${SERVER_SIDE}" =~ ^auto$ ]] && [[ ! "${APPLY_METHOD}" =~ ^ssa$ ]]; }; then
+		if [[ "${SERVER_SIDE}" =~ ^false$ ]] || { [[ "${SERVER_SIDE}" =~ ^auto$ ]] && [[ ! "${APPLY_METHOD}" =~ ^ssa$ ]]; }; then
 			FORCE_CONFLICTS="false"
 		fi
 	fi
