@@ -1,9 +1,9 @@
 ARG HELM_VERSION=v4.3.3
-ARG HELM_COMMIT=8346aaa55e7161f7c547212d0a87f01367976727
+ARG HELM_COMMIT=cd79a8946f4c14b5c153fe988f14d0b2fe32f11c
 
 FROM --platform=$BUILDPLATFORM alpine:3.24 AS helm-src
 ARG HELM_VERSION=v4.3.3
-ARG HELM_COMMIT=8346aaa55e7161f7c547212d0a87f01367976727
+ARG HELM_COMMIT=cd79a8946f4c14b5c153fe988f14d0b2fe32f11c
 RUN apk add --no-cache git
 RUN git clone --branch "${HELM_VERSION}" --depth 1 https://github.com/helm/helm.git /src/helm && \
     GIT_COMMIT="$(git -C /src/helm rev-parse HEAD)" && \
