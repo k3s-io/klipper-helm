@@ -1,7 +1,7 @@
 ARG HELM_VERSION=v4.3.3
 ARG HELM_COMMIT=cd79a8946f4c14b5c153fe988f14d0b2fe32f11c
 
-FROM --platform=$BUILDPLATFORM alpine:3.24 AS helm-src
+FROM --platform=$BUILDPLATFORM alpine:3.25 AS helm-src
 ARG HELM_VERSION=v4.3.3
 ARG HELM_COMMIT=cd79a8946f4c14b5c153fe988f14d0b2fe32f11c
 RUN apk add --no-cache git
@@ -89,7 +89,7 @@ RUN mkdir -p /go/src/github.com/helm/helm-mapkubeapis && \
            /go/src/github.com/helm/helm-mapkubeapis/config \
            /root/.local/share/helm/plugins/helm-mapkubeapis/
 
-FROM alpine:3.24
+FROM alpine:3.25
 ARG BUILDDATE
 LABEL buildDate=$BUILDDATE
 RUN apk --no-cache upgrade && \
